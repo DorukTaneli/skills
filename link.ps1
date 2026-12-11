@@ -17,10 +17,10 @@ foreach ($targetRoot in $targets) {
     $dst = Join-Path $targetRoot $skill.Name
     if (Test-Path $dst) {
       $item = Get-Item $dst -Force
-      if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+      if ($item.PSIsContainer -and ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
         [IO.Directory]::Delete($dst)
       } else {
-        Write-Warning "Skipping $dst (existing real directory; remove manually if you want to link it)"
+        Write-Warning "Skipping $dst (existing non-junction entry; remove manually if you want to link it)"
         continue
       }
     }

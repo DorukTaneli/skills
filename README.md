@@ -15,7 +15,7 @@ cd ~/projects/skills && ./link.sh
 **Windows (PowerShell):**
 ```powershell
 git clone git@github.com:DorukTaneli/skills.git "$HOME\projects\skills"
-cd "$HOME\projects\skills"; .\link.ps1
+cd "$HOME\projects\skills"; powershell -ExecutionPolicy Bypass -File .\link.ps1
 ```
 
 This symlinks (or junctions on Windows) every `skills/<name>/` folder into:
