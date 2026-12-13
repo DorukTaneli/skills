@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Orchestrates a bounded 3-model code review loop in T3 Code using read-only Gemini 4 Neon, Claude Opus 5.5, and Codex GPT-6.2 Astra reviewers in parallel. Use when the user asks for a review loop, multi-model code review, or cross-model audit of changes.
+description: Orchestrates a bounded 3-model code review loop in T3 Code using read-only Gemini 4 Neon, Claude Opus 5.5, and Codex GPT-6.3 Astra reviewers in parallel. Use when the user asks for a review loop, multi-model code review, or cross-model audit of changes.
 ---
 
 # Multi-Model Review Loop
@@ -14,7 +14,7 @@ Pin the scope first: base ref/SHA (or working tree diff), explicit untracked fil
 Dispatch 3 parallel `delegate_task` reviews (`mode: "async"`, `role: "review"`, `isolation: "shared"`):
 - `antigravity` → `gemini-4-neon` (`thought_level: "high"`)
 - `claudeAgent` → `claude-opus-5-5` (`effort: "high"`; `"xhigh"` only if requested or high-risk like auth/migrations)
-- `codex` → `gpt-6.2-astra` (`reasoningEffort: "high"`; `"xhigh"` only if requested or high-risk)
+- `codex` → `gpt-6.3-astra` (`reasoningEffort: "high"`; `"xhigh"` only if requested or high-risk)
 
 If `delegate_task` is unavailable or all 3 fail, stop and tell the user; if 1–2 fail, continue with the rest and note which were skipped.
 

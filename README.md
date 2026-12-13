@@ -30,4 +30,4 @@ This symlinks (or junctions on Windows) every `skills/<name>/` folder into:
 
 ## Included Skills
 
-- **`review-loop`** — Bounded 2-round, read-only 3-model code review loop in T3 Code (Gemini 4 Neon, Claude Opus 5.5, Codex GPT-6.2 Astra).
+- **`review-loop`** — Bounded 2-round, read-only 3-model code review loop in T3 Code (Gemini 4 Neon, Claude Opus 5.5, Codex GPT-6.3 Astra).
