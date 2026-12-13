@@ -1,9 +1,9 @@
 ---
-name: review-loop
+name: council-review-loop
 description: Orchestrates a bounded 3-model code review loop in T3 Code using read-only Gemini 4 Neon, Claude Opus 5.5, and Codex GPT-6.3 Astra reviewers in parallel. Use when the user asks for a review loop, multi-model code review, or cross-model audit of changes.
 ---
 
-# Multi-Model Review Loop
+# Council Review Loop
 
 Run 3 independent read-only reviewers in parallel, fix valid blockers locally (unless review/audit only), and run at most one scoped re-check. Prioritize simplicity — never overengineer or expand scope.
 
