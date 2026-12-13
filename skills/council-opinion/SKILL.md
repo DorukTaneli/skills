@@ -11,4 +11,4 @@ Use `delegate_task` to ask all three models in parallel for a read-only opinion.
 - `claudeAgent` → `claude-opus-5-5` (`effort: "medium"`)
 - `codex` → `gpt-6.3-astra` (`reasoningEffort: "medium"`)
 
-Briefly summarize each model's view by name, highlight agreement and disagreement, then recommend a course of action based on the strongest arguments. Make no changes.
+Briefly summarize each model's view by name and include its thread link. Highlight agreement and disagreement, then recommend a course of action based on the strongest arguments. Make no changes.
