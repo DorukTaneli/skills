@@ -1,8 +1,8 @@
 # Skills
 
-Shared skills and global instructions for Codex, Claude Code, and Antigravity.
+Shared skills and a global `AGENTS.md` for Codex, Claude Code, and Antigravity.
 
-Edit [AGENTS.md](AGENTS.md) for rules that apply everywhere. Keep project-specific instructions in each project's repo.
+Edit [global-agents.md](global-agents.md) for rules that apply everywhere. Keep project-specific instructions in each project's repo.
 
 | Agent | Global instructions | Skills |
 | --- | --- | --- |
@@ -20,15 +20,18 @@ git clone git@github.com:DorukTaneli/skills.git ~/projects/skills
 cd ~/projects/skills && ./link.sh
 ```
 
-**Windows (PowerShell)**
+**Windows**
+
+Use PowerShell 7 (`pwsh`) with Developer Mode enabled. For Windows PowerShell 5.1, run as administrator and replace `pwsh` with `powershell`.
 ```powershell
 git clone git@github.com:DorukTaneli/skills.git "$HOME\projects\skills"
-cd "$HOME\projects\skills"; powershell -ExecutionPolicy Bypass -File .\link.ps1
+cd "$HOME\projects\skills"
+pwsh -ExecutionPolicy Bypass -File .\link.ps1
 ```
 
-The scripts link `AGENTS.md` and each `skills/<name>/` folder. They skip existing instruction files and unrelated instruction links. Review any skipped files, move them aside, then rerun the script. Leave `~/.gemini/GEMINI.md` separate to avoid loading the same rules twice.
+The scripts link `global-agents.md` and each `skills/<name>/` folder (junctions on Windows). They skip existing instruction files and unrelated instruction links. Review any skipped files, move them aside, then rerun the script. Leave `~/.gemini/GEMINI.md` separate to avoid loading the same rules twice.
 
-Windows uses junctions for skills. If file symlinks fail, enable Developer Mode or rerun PowerShell as administrator.
+If you linked this repo’s old `AGENTS.md`, remove only the links pointing to it and rerun the script.
 
 ## Updates
 

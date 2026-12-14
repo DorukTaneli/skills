@@ -1,5 +1,10 @@
 $ErrorActionPreference = "Stop"
 
+$instructions = Join-Path $PSScriptRoot "global-agents.md"
+if (-not (Test-Path -LiteralPath $instructions -PathType Leaf)) {
+  throw "Missing instruction file: $instructions"
+}
+
 $skillsDir = Join-Path $PSScriptRoot "skills"
 $targets = @(
   (Join-Path $HOME ".gemini\config\skills"),
@@ -29,13 +34,13 @@ foreach ($targetRoot in $targets) {
   }
 }
 
-$instructions = Join-Path $PSScriptRoot "AGENTS.md"
 $instructionTargets = @(
   (Join-Path $HOME ".codex\AGENTS.md"),
   (Join-Path $HOME ".claude\CLAUDE.md"),
   (Join-Path $HOME ".gemini\AGENTS.md")
 )
 
+$linkFailed = $false
 foreach ($dst in $instructionTargets) {
   $item = Get-Item -LiteralPath $dst -Force -ErrorAction SilentlyContinue
   if ($item) {
@@ -49,6 +54,11 @@ foreach ($dst in $instructionTargets) {
     New-Item -ItemType SymbolicLink -Path $dst -Target $instructions | Out-Null
     Write-Output "Linked $dst -> $instructions"
   } catch {
-    Write-Warning "Could not link $dst. File symlinks may require Developer Mode or an elevated PowerShell. $($_.Exception.Message)"
+    $linkFailed = $true
+    Write-Warning "Could not link $dst. $($_.Exception.Message)"
   }
+}
+
+if ($linkFailed) {
+  throw "Instruction linking failed. For permission errors, use PowerShell 7 with Developer Mode or run as administrator."
 }

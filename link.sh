@@ -2,6 +2,12 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+instructions="$SCRIPT_DIR/global-agents.md"
+if [ ! -f "$instructions" ]; then
+  echo "Missing instruction file: $instructions" >&2
+  exit 1
+fi
+
 SKILLS_DIR="$SCRIPT_DIR/skills"
 TARGETS=(
   "$HOME/.gemini/config/skills"
@@ -25,7 +31,6 @@ for target_root in "${TARGETS[@]}"; do
   done
 done
 
-instructions="$SCRIPT_DIR/AGENTS.md"
 for dst in "$HOME/.codex/AGENTS.md" "$HOME/.claude/CLAUDE.md" "$HOME/.gemini/AGENTS.md"; do
   if [ -L "$dst" ] && [ "$dst" -ef "$instructions" ]; then
     continue
