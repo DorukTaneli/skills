@@ -1,32 +1,39 @@
 # Skills
 
-Personal global AI agent skills synced across machines (Antigravity, Claude Code, and Codex).
+Shared skills and global instructions for Codex, Claude Code, and Antigravity.
+
+Edit [AGENTS.md](AGENTS.md) for rules that apply everywhere. Keep project-specific instructions in each project's repo.
+
+| Agent | Global instructions | Skills |
+| --- | --- | --- |
+| Codex | `~/.codex/AGENTS.md` | `~/.codex/skills/` |
+| Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills/` |
+| Antigravity | `~/.gemini/AGENTS.md` | `~/.gemini/config/skills/` |
 
 ## Setup
 
-Clone once per machine and run the link script for your OS:
+Clone once per machine and run the link script for your OS.
 
-**macOS / Linux:**
+**macOS / Linux**
 ```bash
 git clone git@github.com:DorukTaneli/skills.git ~/projects/skills
 cd ~/projects/skills && ./link.sh
 ```
 
-**Windows (PowerShell):**
+**Windows (PowerShell)**
 ```powershell
 git clone git@github.com:DorukTaneli/skills.git "$HOME\projects\skills"
 cd "$HOME\projects\skills"; powershell -ExecutionPolicy Bypass -File .\link.ps1
 ```
 
-This symlinks (or junctions on Windows) every `skills/<name>/` folder into:
-- `~/.gemini/config/skills/` (Antigravity)
-- `~/.claude/skills/` (Claude Code)
-- `~/.codex/skills/` (Codex)
+The scripts link `AGENTS.md` and each `skills/<name>/` folder. They skip existing instruction files and unrelated instruction links. Review any skipped files, move them aside, then rerun the script. Leave `~/.gemini/GEMINI.md` separate to avoid loading the same rules twice.
 
-## Updating & Adding Skills
+Windows uses junctions for skills. If file symlinks fail, enable Developer Mode or rerun PowerShell as administrator.
 
-- **Sync edits:** `git pull` updates all linked agents automatically.
-- **Add a new skill:** Create `skills/<name>/SKILL.md`, commit/push, and re-run `./link.sh` or `.\link.ps1` once on each machine.
+## Updates
+
+- Run `git pull` to sync edits to linked files.
+- After adding a new `skills/<name>/SKILL.md`, rerun the link script on each machine.
 
 ## Included Skills
 

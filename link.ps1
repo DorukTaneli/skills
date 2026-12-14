@@ -28,3 +28,27 @@ foreach ($targetRoot in $targets) {
     Write-Output "Linked $dst -> $($skill.FullName)"
   }
 }
+
+$instructions = Join-Path $PSScriptRoot "AGENTS.md"
+$instructionTargets = @(
+  (Join-Path $HOME ".codex\AGENTS.md"),
+  (Join-Path $HOME ".claude\CLAUDE.md"),
+  (Join-Path $HOME ".gemini\AGENTS.md")
+)
+
+foreach ($dst in $instructionTargets) {
+  $item = Get-Item -LiteralPath $dst -Force -ErrorAction SilentlyContinue
+  if ($item) {
+    if ($item.LinkType -eq "SymbolicLink" -and $item.Target -contains $instructions) {
+      continue
+    }
+    Write-Warning "Skipping $dst (review and move it aside before linking)"
+    continue
+  }
+  try {
+    New-Item -ItemType SymbolicLink -Path $dst -Target $instructions | Out-Null
+    Write-Output "Linked $dst -> $instructions"
+  } catch {
+    Write-Warning "Could not link $dst. File symlinks may require Developer Mode or an elevated PowerShell. $($_.Exception.Message)"
+  }
+}

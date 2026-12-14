@@ -1,0 +1,2 @@
+- If a task would benefit from a fresh thread, suggest it before starting.
+- Use subagents when appropriate to keep the main conversation focused.

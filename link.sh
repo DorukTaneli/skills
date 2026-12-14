@@ -24,3 +24,16 @@ for target_root in "${TARGETS[@]}"; do
     echo "Linked $dst -> $src"
   done
 done
+
+instructions="$SCRIPT_DIR/AGENTS.md"
+for dst in "$HOME/.codex/AGENTS.md" "$HOME/.claude/CLAUDE.md" "$HOME/.gemini/AGENTS.md"; do
+  if [ -L "$dst" ] && [ "$dst" -ef "$instructions" ]; then
+    continue
+  fi
+  if [ -e "$dst" ] || [ -L "$dst" ]; then
+    echo "Warning: skipping $dst (review and move it aside before linking)" >&2
+    continue
+  fi
+  ln -s "$instructions" "$dst"
+  echo "Linked $dst -> $instructions"
+done
