@@ -1,2 +1,3 @@
 - If a task would benefit from a fresh thread, suggest it before starting.
 - Use subagents when appropriate to keep the main conversation focused.
+- Suggest one-line additions to the project's AGENTS.md for recurring, non-obvious gotchas.
