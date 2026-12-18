@@ -33,7 +33,12 @@ The scripts link `global-agents.md` and each `skills/<name>/` folder (junctions 
 
 If you linked this repo’s old `AGENTS.md`, remove only the links pointing to it and rerun the script.
 
-### Skills only (`npx`)
+## Updates
+
+- Run `git pull` to sync edits to linked files.
+- After adding a new `skills/<name>/SKILL.md`, rerun the link script on each machine.
+
+## Installing Skills Only (`npx`)
 
 If you prefer not to clone the repo (and don't need `global-agents.md`), you can install the skills directly with the Skills CLI:
 
@@ -41,14 +46,5 @@ If you prefer not to clone the repo (and don't need `global-agents.md`), you can
 npx skills add DorukTaneli/skills
 ```
 
-Pass `-g` to install globally, or `--skill <name>` to install a single skill.
-
-## Updates
-
-- Run `git pull` to sync edits to linked files.
-- After adding a new `skills/<name>/SKILL.md`, rerun the link script on each machine.
-
-## Included Skills
-
-- **`council-review-loop`** — Bounded 2-round, read-only 3-model code review loop in T3 Code (Gemini 4 Neon, Claude Opus 5.5, Codex GPT-6.3 Astra).
-- **`council-opinion`** — Gemini 4 Neon, Claude Opus 5.5, and GPT-6.3 Astra give independent opinions at medium effort, followed by a brief synthesis and recommendation.
+- Pass `-g` to install globally, or `--skill <name>` to install a single skill.
+- Run `npx skills update` (add `-g` for global installs) to update installed skills, or rerun `npx skills add DorukTaneli/skills` to pick up newly added ones.
