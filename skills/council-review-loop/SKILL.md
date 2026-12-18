@@ -18,8 +18,8 @@ Give all 3 the exact same brief with pinned scope (base ref or working tree diff
 - **Max 5 evidence-gated findings:** real bugs, regressions, edge cases, or security issues only — each needs `file:line`, severity (`Critical` / `Medium` / `Minor`), and a concrete failure scenario.
 - **Simplicity:** no overengineering or scope creep.
 
-Once all reviewers finish, fix `Critical` / `Medium` issues you agree with locally and run repo verification.
-Drop unsupported findings, skip `Minor` nits and overengineering.
+Once all reviewers finish, fix the issues you agree with locally (`Critical` / `Medium`, or `Minor` when multiple reviewers flag it) and run repo verification.
+Drop unsupported findings, skip remaining `Minor` nits and overengineering.
 
 If any `Critical` / `Medium` finding was fixed or disputed, run one fresh `delegate_task` re-check **only** with those reviewers (same options, scope, and read-only rules), sharing the original finding, fix diff, verification output, and brief rebuttals — forbid new findings on untouched code. Hard stop after this re-check.
 
