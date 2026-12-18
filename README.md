@@ -33,6 +33,16 @@ The scripts link `global-agents.md` and each `skills/<name>/` folder (junctions 
 
 If you linked this repo’s old `AGENTS.md`, remove only the links pointing to it and rerun the script.
 
+### Skills only (`npx`)
+
+If you prefer not to clone the repo (and don't need `global-agents.md`), you can install the skills directly with the Skills CLI:
+
+```bash
+npx skills add DorukTaneli/skills
+```
+
+Pass `-g` to install globally, or `--skill <name>` to install a single skill.
+
 ## Updates
 
 - Run `git pull` to sync edits to linked files.
