@@ -15,14 +15,16 @@ Use `delegate_task` to ask all three models in parallel for independent, read-on
 
 ## Round 2 — Discussion
 
-Once all three finish, use `t3_thread_send` to share all three replies verbatim with each existing thread. Ask each model to respond to the others' arguments and say what it prefers, accepts or opposes and why.
+Once all three finish, use `t3_thread_send` in parallel to share all three replies verbatim with each existing thread.
 
-Use `t3_thread_wait` to collect all replies. If all three accept an option, go straight to the summary. If several qualify, favor the one with the most first choices.
+Ask each model to address the others' arguments, name its first choice, and say whether it accepts or opposes each option and why. They may propose a better option. Tell them to change positions only when convinced by an argument, never just to reach agreement.
 
 ## Round 3 — Final Resolution (if needed)
 
-If there's no consensus, share the latest replies with all three models and collect their final positions. Stop here even if they still disagree.
+If no option is accepted by all three, share the latest replies in parallel and ask each model for its final first choice and whether it accepts each remaining option. Stop here even if they still disagree.
 
 ## Summary
 
-Summarize the decision, who changed their mind and why, and any remaining objections. If there's no consensus, recommend the strongest option and explain why. Include model names and thread links.
+If several options have unanimous acceptance, favor the one with the most first choices. Break ties on the merits.
+
+Summarize the decision, who changed their mind and why, and any remaining objections. If there's no consensus, recommend the strongest option and explain why. Include model names and thread links. Make no changes.
