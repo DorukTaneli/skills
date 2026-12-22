@@ -1,6 +1,6 @@
 ---
 name: council-review-loop
-description: Run a bounded 3-model code review loop in T3 Code using read-only Gemini 4 Neon, Claude Opus 5.5, and Codex GPT-6.3 Astra reviewers in parallel. Use when the user asks for council-review-loop.
+description: Run a bounded 3-model code review loop in T3 Code using read-only Gemini 4 Neon, Claude Opus 5.6, and Codex GPT-6.3 Astra reviewers in parallel. Use when the user asks for council-review-loop.
 ---
 
 # Council Review Loop
@@ -8,7 +8,7 @@ description: Run a bounded 3-model code review loop in T3 Code using read-only G
 Use `delegate_task` (`role: "review"`) to run 3 independent read-only reviewers in parallel:
 
 - `antigravity` → `gemini-4-neon` (`thought_level: "high"`)
-- `claudeAgent` → `claude-opus-5-5` (`effort: "high"`)
+- `claudeAgent` → `claude-opus-5-6` (`effort: "high"`)
 - `codex` → `gpt-6.3-astra` (`reasoningEffort: "high"`)
 
 Use `"xhigh"` on Claude/Codex for high-risk changes.
