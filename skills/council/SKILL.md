@@ -13,7 +13,7 @@ Use `delegate_task` to ask all three models in parallel for independent, read-on
 - `claudeAgent` → `claude-opus-5-6` (`effort: "medium"`)
 - `codex` → `gpt-6.3-astra` (`reasoningEffort: "medium"`)
 
-Continue to Round 2 only if their differences could materially affect the decision.
+Continue to Round 2 if there's a meaningful disagreement.
 
 ## Round 2 — Discussion
 
